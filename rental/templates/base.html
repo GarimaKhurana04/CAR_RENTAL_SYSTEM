@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Car Rental System</title>
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  {% block extra_css %}{% endblock %}
+  <script src="{% static 'js/script.js' %}"></script>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="navbar-center">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'booking' %}">Book a Car</a>
+      </div>
+      <div class="navbar-right">
+        {% if user.is_authenticated %}
+          <form action="{% url 'logout' %}" method="post" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn" style="background:none;border:none;padding:0;color:#fff;font-size:16px;cursor:pointer;">Logout</button>
+          </form>
+        {% else %}
+          <a href="{% url 'login' %}">Login</a>
+          <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer now includes About & Contact information -->
+  <footer>
+    <div class="footer-content">
+      <div class="about">
+        <h4>About Us</h4>
+        <p>We are a premium car rental service offering quality vehicles at competitive prices.</p>
+      </div>
+      <div class="contact">
+        <h4>Contact Us</h4>
+        <p>Email: support@carrental.com</p>
+        <p>Phone: +1 234 567 890</p>
+      </div>
+    </div>
+    <p>&copy; 2025 Car Rental System</p>
+  </footer>
+</body>
+</html>
+
+
+

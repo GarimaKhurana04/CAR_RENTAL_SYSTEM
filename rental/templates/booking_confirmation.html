@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/booking_confirmation.css' %}">
+{% endblock %}
+{% block content %}
+<div id="bookingConfirmationModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeBookingConfirmationModal()">&times;</span>
+    <h2>Booking Confirmed!</h2>
+    <p>Your booking details:</p>
+    <p id="bookingDetails">
+      Booking ID: {{ booking.id }}<br>
+      Car: {{ booking.car.name }}<br>
+      Duration: {{ booking.duration_hours }} hours<br>
+      Total Cost: ${{ booking.total_cost }}<br>
+      Rental Date: {{ booking.rental_date }}
+    </p>
+  </div>
+</div>
+<script>
+  // Automatically open the booking confirmation modal when the page loads
+  document.addEventListener('DOMContentLoaded', function() {
+    let modal = document.getElementById('bookingConfirmationModal');
+    modal.style.display = 'flex';
+  });
+  function closeBookingConfirmationModal() {
+    let modal = document.getElementById('bookingConfirmationModal');
+    modal.style.display = 'none';
+    // Redirect to home page after closing, if desired:
+    window.location.href = '{% url "home" %}';
+  }
+</script>
+{% endblock %}

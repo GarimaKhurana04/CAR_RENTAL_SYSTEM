@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/booking.css' %}">
+{% endblock %}
+{% block content %}
+  <h1>Available Cars</h1>
+  
+  <!-- Filter Button -->
+  <button class="btn filter-btn">Filter Cars</button>
+  
+  <!-- Car List -->
+  <div class="car-list">
+    {% for car in cars %}
+      <div class="car-card">
+        <img src="{{ car.image.url }}" alt="{{ car.name }}">
+        <h3>{{ car.name }}</h3>
+        <p>Price per hour: ${{ car.price_per_hour }}</p>
+        <p>KM Driven: {{ car.km_driven }}</p>
+        <p>Seats: {{ car.seats }}</p>
+        <p>Fuel Type: {{ car.fuel_type }}</p>
+        <p>Rating: {{ car.rating }}</p>
+        {% if car.available %}
+          <button class="btn rent-now" data-car-id="{{ car.id }}" data-price-per-hour="{{ car.price_per_hour }}">Rent Now</button>
+        {% else %}
+          <p style="color: red;">Not Available</p>
+        {% endif %}
+        <!-- "Rate this Car" button (for demonstration) -->
+        <button class="btn rate-this-car" data-car-id="{{ car.id }}">Rate this Car</button>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- Booking Popup Modal -->
+  <div id="bookingModal" class="modal">
+    <div class="modal-content">
+      <span class="close booking-close">&times;</span>
+      <form id="bookingForm" method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="car_id" id="modalCarId">
+        
+        <label for="duration">Duration (in hours):</label>
+        <input type="number" step="0.5" name="duration" id="duration" required>
+
+        <label for="date">Select Date:</label>
+        <input type="date" name="date" id="date" required>
+
+        <p id="costDisplay">Total Cost: $0.00</p>
+        <button type="submit" class="btn">Confirm Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Filter Popup Modal -->
+  <div id="filterModal" class="modal">
+    <div class="modal-content">
+      <span class="close filter-close">&times;</span>
+      <form id="filterForm" method="get">
+        <label for="priceLow">Price per Hour (Low):</label>
+        <input type="number" step="0.01" name="price_low" id="priceLow">
+
+        <label for="priceHigh">Price per Hour (High):</label>
+        <input type="number" step="0.01" name="price_high" id="priceHigh">
+
+        <label for="seats">Seats:</label>
+        <select name="seats" id="seats">
+          <option value="">Any</option>
+          <option value="2">2</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="7">7</option>
+        </select>
+
+        <label for="fuel">Fuel Type:</label>
+        <select name="fuel" id="fuel">
+          <option value="">Any</option>
+          <option value="Petrol">Petrol</option>
+          <option value="Diesel">Diesel</option>
+          <option value="Electric">Electric</option>
+        </select>
+
+        <label for="minRating">Minimum Rating:</label>
+        <select name="rating" id="minRating">
+          <option value="">Any</option>
+          <option value="1">1+</option>
+          <option value="2">2+</option>
+          <option value="3">3+</option>
+          <option value="4">4+</option>
+          <option value="5">5</option>
+        </select>
+
+        <button type="submit" class="btn">Apply Filters</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Rating Popup Modal -->
+  <div id="ratingModal" class="modal">
+    <div class="modal-content">
+      <span class="close rating-close">&times;</span>
+      <form id="ratingForm" method="POST" action="">
+        {% csrf_token %}
+        <label for="ratingValue">Your Rating (1 to 5):</label>
+        <input type="number" name="rating" id="ratingValue" min="1" max="5" required>
+        <button type="submit" class="btn">Submit Rating</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

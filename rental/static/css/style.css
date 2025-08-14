@@ -1,0 +1,290 @@
+/*---------------------------------------------
+  Global Settings & Sticky Footer Setup
+----------------------------------------------*/
+:root {
+  --primary-color: #3498db;     /* blue */
+  --secondary-color: #2ecc71;   /* green */
+  --accent-color: #e74c3c;      /* red */
+  --dark-color: #2c3e50;        /* dark blue/gray */
+  --light-color: #ecf0f1;       /* light gray */
+  --background-color: #f8f9fa;  /* very light gray */
+  --footer-bg: #2c3e50;
+  --footer-text: #bdc3c7;
+}
+
+/* Full-height setup for sticky footer */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background-color: var(--background-color);
+  color: var(--dark-color);
+  line-height: 1.6;
+}
+
+/* Main content grows to push footer to bottom */
+main {
+  flex: 1;
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/*---------------------------------------------
+  Header & Navigation
+----------------------------------------------*/
+header {
+  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  color: #fff;
+  padding: 15px 0;
+}
+
+.navbar {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Center the main navigation links */
+.navbar-center {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  justify-content: center;
+}
+.navbar-center a {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 15px;
+  font-size: 18px; /* Increased font size for better visibility */
+  transition: color 0.3s;
+}
+.navbar-center a:hover {
+  color: var(--light-color);
+}
+
+/* Right-side: Login/Register or user info */
+.navbar-right {
+  display: flex;
+  align-items: center;
+}
+.navbar-right a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 15px;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+.navbar-right a:hover {
+  color: var(--light-color);
+}
+.navbar-right span {
+  color: #fff;
+  font-size: 16px;
+}
+
+/* Style for logout button (styled like a link) */
+.logout-button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0; /* Remove extra padding */
+  margin-left: 15px;
+}
+
+/*---------------------------------------------
+  Footer (Sticky at Bottom)
+----------------------------------------------*/
+footer {
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  text-align: center;
+  padding: 20px 10px;
+  border-top: 4px solid var(--primary-color);
+}
+
+/*---------------------------------------------
+  Button Styles
+----------------------------------------------*/
+.btn, button {
+  background: var(--primary-color);
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+.btn:hover, button:hover {
+  background: var(--secondary-color);
+}
+
+/*---------------------------------------------
+  Form Styles (Registration, Login, etc.)
+----------------------------------------------*/
+form {
+  background: #fff;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 600px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: var(--dark-color);
+}
+form input[type="text"],
+form input[type="email"],
+form input[type="password"],
+form input[type="number"],
+form textarea,
+form input[type="file"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+}
+form input[type="submit"],
+form button {
+  background: var(--accent-color);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+form input[type="submit"]:hover,
+form button:hover {
+  background: var(--secondary-color);
+}
+
+/*---------------------------------------------
+  Car Card Styles
+----------------------------------------------*/
+.car-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 20px 0;
+}
+.car-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  width: calc(33.333% - 20px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+.car-card:hover {
+  transform: translateY(-5px);
+}
+.car-card img {
+  width: 100%;
+  height: auto;
+}
+.car-card h3 {
+  margin: 15px;
+  font-size: 20px;
+  color: var(--dark-color);
+}
+.car-card p {
+  margin: 15px;
+  font-size: 14px;
+  color: #666;
+}
+
+/*---------------------------------------------
+  Slider Styles (Home Page)
+----------------------------------------------*/
+.slider {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* Cover full viewport height */
+  overflow: hidden;
+}
+.slides .slide {
+  display: none;
+  height: 100vh;
+}
+.slides .slide img {
+  width: 100%;
+  height: 100vh;
+  object-fit: cover; /* Ensures the image covers the container */
+}
+
+/*---------------------------------------------
+  Modal (Popup) Styles
+----------------------------------------------*/
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 200;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+}
+.modal-content {
+  background: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+}
+.modal .close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 28px;
+  color: #888;
+  cursor: pointer;
+}
+.modal .close:hover {
+  color: #333;
+}
+
+/*---------------------------------------------
+  Responsive Styles
+----------------------------------------------*/
+@media (max-width: 768px) {
+  .car-card {
+    width: calc(50% - 20px);
+  }
+  .navbar-center {
+    display: none;
+  }
+  .navbar-right {
+    margin-left: auto;
+  }
+}
+@media (max-width: 480px) {
+  .car-card {
+    width: 100%;
+  }
+}

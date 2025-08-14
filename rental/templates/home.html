@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+{% block content %}
+<!-- Full-Viewport Image Slider -->
+<div class="slider">
+  <div class="slides">
+    <div class="slide">
+      <img src="https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg" alt="Luxury Car 1">
+    </div>
+    <div class="slide">
+      <img src="https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg" alt="Luxury Car 2">
+    </div>
+    <div class="slide">
+      <img src="https://images.pexels.com/photos/358070/pexels-photo-358070.jpeg" alt="Luxury Car 3">
+    </div>
+    
+  </div>
+  <!-- Overlay with Tagline and Button -->
+  <div class="slider-overlay">
+    <h1>Your Dream Ride Awaits</h1>
+    <a href="{% url 'booking' %}" class="btn">Book a Car</a>
+  </div>
+</div>
+{% endblock %}
